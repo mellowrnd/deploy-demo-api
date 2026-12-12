@@ -4,7 +4,7 @@ const app = express();
 const started = new Date().toISOString();
 
 app.get('/', (_req, res) => {
-  res.json({ app: 'deploy-demo-api', version: process.env.npm_package_version ?? 'unknown', node: process.version, started, greeting: process.env.GREETING ?? 'hello' });
+  res.json({ app: 'deploy-demo-api', version: process.env.npm_package_version ?? 'unknown', node: process.version, started, greeting: process.env.GREETING ?? 'hello', deployed: 'automatically, on git push' });
 });
 
 app.get('/health', (_req, res) => {
